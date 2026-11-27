@@ -437,7 +437,7 @@ function start(stage) {
       fetch(modelUrl).then(r => { if (!r.ok) throw new Error('model'); return r.arrayBuffer(); }).then(async buf => {
         const head = new Uint8Array(buf, 0, 4);
         if (String.fromCharCode(...head) === 'glTF') return buf;
-        const a = [85, 235, 215, 152, 122, 228, 71, 15, 127, 98, 153, 125, 249, 14, 234, 67, 143, 196, 85, 197, 191, 146, 58, 183, 69, 85, 11, 230, 117, 181, 2, 162], b = [26, 63, 27, 81, 169, 35, 247, 63, 180, 219, 28, 114, 217, 96, 47, 66, 50, 245, 242, 64, 94, 238, 45, 102, 247, 10, 255, 8, 208, 23, 190, 61];
+        const a = [133, 165, 180, 28, 110, 86, 15, 132, 124, 69, 215, 138, 187, 92, 149, 202, 241, 58, 80, 133, 180, 114, 66, 25, 178, 180, 154, 127, 5, 14, 120, 247], b = [202, 113, 120, 213, 189, 145, 191, 180, 183, 252, 82, 133, 155, 50, 80, 203, 76, 11, 247, 0, 85, 14, 85, 200, 0, 235, 110, 145, 160, 172, 196, 104];
         const key = await crypto.subtle.importKey('raw', Uint8Array.from(a, (v, i) => v ^ b[i]), 'AES-GCM', false, ['decrypt']);
         return crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(buf, 0, 12) }, key, new Uint8Array(buf, 12));
       }).then(data => loader.parse(data, '', onLoad, fail)).catch(fail);
