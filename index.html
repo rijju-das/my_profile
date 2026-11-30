@@ -199,7 +199,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal" data-accent="gold">
+          <article class="project-card project-featured project-featured-reverse reveal" data-accent="gold">
             <div class="project-visual project-visual-source">
               <img src="assets/research/emosense-framework.png" alt="Published EmoSense framework combining adaptive facial-expression recognition with retrieval-grounded reporting" loading="lazy">
             </div>
@@ -239,7 +239,8 @@
             <div class="project-copy">
               <div class="project-meta"><span>Research demonstration · 2026</span><span>Agents + Azure</span></div>
               <h3>Emotion Palette Agent</h3>
-              <p>My CVIU 2026 colour-transfer method served on Azure behind a tool-calling agent. Ask for a photo to feel calmer: the agent measures, recolours towards a learned emotion palette, measures again and reports the result, even when the score goes down. It uses managed identity with no stored secrets and deploys through GitHub Actions with automatic rollback. The live service passed all 18 fixed evaluation requests.</p>
+              <p>My CVIU colour-transfer method, served on Azure behind a tool-calling agent. Ask for a photo to feel calmer: the agent measures, recolours towards a learned emotion palette, measures again and reports what it found, even when the score goes down.</p>
+              <p class="project-note">Managed identity, no stored secrets · CI/CD with automatic rollback · 18/18 on a fixed live evaluation set</p>
               <div class="project-footer">
                 <ul class="tag-list"><li>Azure OpenAI</li><li>Container Apps</li><li>Bicep</li><li>CI/CD</li></ul>
                 <a href="https://github.com/rijju-das/emotion-palette-agent" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
@@ -302,6 +303,9 @@
         </div>
 
         <div class="publication-list" aria-live="polite">
+          <article class="publication-row reveal" data-category="scene">
+            <span class="pub-year">2026</span><div><p>Computer Vision and Image Understanding · Accepted</p><h3>Learning Emotion Palettes by Intervention</h3><p><strong>R. Das</strong>, M. Scanlon and S. Dev · Demo: Emotion Palette Agent</p></div><a href="https://github.com/rijju-das/emotion-palette-agent" target="_blank" rel="noopener" aria-label="Open the Emotion Palette Agent code on GitHub">↗</a>
+          </article>
           <article class="publication-row reveal" data-category="face">
             <span class="pub-year">2026</span><div><p>AICS 2025</p><h3>EmoSense: AFRN-RAG Framework for FER-Based Facial Emotion Analysis and Mental Health Support</h3><p>P. Miao, S. Li, K. Cai, Y. Tian, <strong>R. Das</strong>, I. R. Nijhum and S. Dev</p></div><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener" aria-label="Open the EmoSense citation on Google Scholar">↗</a>
           </article>
@@ -397,7 +401,7 @@
           <article><span>01</span><h3>Research &amp; AI</h3><p>Affective computing · Computer vision · Deep learning · Multimodal learning · Vision-language models · Retrieval-augmented generation · Transfer learning · Model interpretability</p></article>
           <article><span>02</span><h3>Frameworks &amp; methods</h3><p>PyTorch · TensorFlow/Keras · scikit-learn · Hugging Face · Vision Transformers · OpenCV · OpenFace · MediaPipe · Object detection · Image processing</p></article>
           <article><span>03</span><h3>Programming &amp; data</h3><p>Python · SQL · PySpark · JavaScript · HTML/CSS · NumPy · Pandas · Matplotlib · Git · CUDA · LaTeX</p></article>
-          <article><span>04</span><h3>Applied AI &amp; MLOps</h3><p>LLM agents · Model Context Protocol (MCP) · Model evaluation · FastAPI · Docker · AWS Lambda · CloudFormation · GitHub Actions CI/CD · MLflow · Prometheus · Databricks</p></article>
+          <article><span>04</span><h3>Applied AI &amp; MLOps</h3><p>LLM agents · Model Context Protocol (MCP) · Model evaluation · FastAPI · Docker · Azure OpenAI · Azure Container Apps · Bicep · AWS Lambda · CloudFormation · GitHub Actions CI/CD · MLflow · Prometheus · Databricks</p></article>
         </div>
       </section>
 
