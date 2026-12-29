@@ -5,3 +5,16 @@ dist/
 .env*
 *.tsbuildinfo
 .DS_Store
+
+# Private working files: never publish these
+protect_key.bin
+*.key
+*.pem
+
+# Character source files. The site only needs the packed model in assets/character/studio/
+*.glb
+*.gltf
+*.fbx
+*.blend
+*.blend1
+*.npz
