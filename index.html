@@ -5,23 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Riju Das, a computer science researcher at University College Dublin with a PhD successfully defended in November 2026, works in affective computing, computer vision, multimodal AI and applied AI engineering.">
     <meta name="author" content="Riju Das">
-    <meta name="theme-color" content="#f4f1e8">
+    <meta name="theme-color" content="#eef0f6">
     <meta property="og:title" content="Riju Das — Affective Computing &amp; Computer Vision">
     <meta property="og:description" content="Researching how visual AI can recognise, describe and explain affective information.">
     <meta property="og:type" content="website">
     <title>Riju Das — Affective Computing &amp; Computer Vision</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/scripts.js" defer></script>
     <script src="js/scene.js" defer></script>
-    <script type="importmap">
-      {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-    </script>
-    <script type="module" src="js/character.js"></script>
+    <link rel="stylesheet" href="assets/character/studio/character.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <!-- Room above the top bar for the character to sit and stand on the line under it. Only when the page opens at the top
+       and motion is welcome; js/character.js takes the room away again once she has jumped down.
+       A refresh starts again at the top, so she makes her entrance every time the page is refreshed.
+       A link to a section (#work, #publications ...) still opens at that section, without the entrance. -->
+  <script>
+    (function () {
+      var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'reload') {
+        try {
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+          if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        } catch (error) { /* the page still works, only without starting at the top */ }
+        window.scrollTo(0, 0);
+      }
+      if (!location.hash && window.scrollY < 2 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.WebGLRenderingContext) document.documentElement.classList.add('has-perch');
+    })();
+  </script>
+    <script defer src="assets/character/studio/three.min.js"></script>
+    <script defer src="js/visits.js"></script>
+    <script defer src="js/character.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,8 +47,8 @@
     <header class="site-header" id="top">
       <a class="wordmark" href="#top" aria-label="Riju Das, home">
         <span class="wordmark-mark">RD</span>
-        <span>Riju Das</span>
-      </a>
+        <span class="wordmark-name">Riju Da<span class="name-seat">s</span></span>
+    </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
       </button>
@@ -48,10 +63,10 @@
     </header>
 
     <main id="main">
-      <section class="hero section-shell" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="pulse-dot"></span> Computer Science researcher · PhD defended Nov 2026</p>
-          <h1 id="hero-title">My research enables visual AI to <em>recognise, describe, and explain</em> affective information.</h1>
+      <section class="hero hero-ledge section-shell" aria-labelledby="hero-title">
+      <!-- She sits on the line under the top bar, beside the name, jumps down to the ground beside the text and says hello (js/character.js). -->
+      <div class="hero-copy">
+          <h1 class="hero-statement" id="hero-title">My research enables visual AI to <em>recognise, describe, and explain</em> affective information.</h1>
           <p class="hero-intro">I’m Riju Das, a computer vision researcher at University College Dublin. My work connects affect recognition with visual reasoning, language and inspectable evidence—across faces, scenes and human behaviour. I also build applied AI systems: LLM agents, MCP servers and deployed model services.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#research">Explore my research <span aria-hidden="true">↓</span></a>
@@ -64,25 +79,17 @@
           </dl>
         </div>
 
-        <div class="hero-visual reveal">
-          <div class="character-stage" data-model="assets/character/riju_character.dat" data-assets="assets/character/">
-            <div class="character-view">
-              <canvas aria-hidden="true"></canvas>
-              <div class="character-bubble" aria-live="polite" hidden><img alt="" width="48" height="48"><span></span></div>
-            </div>
-            <div class="character-moods" role="group" aria-label="Change the character's mood">
-              <button type="button" data-mood="happy" aria-pressed="true">Happy</button>
-              <button type="button" data-mood="angry" aria-pressed="false">Angry</button>
-              <button type="button" data-mood="disgusted" aria-pressed="false">Disgusted</button>
-            </div>
-          </div>
-          <div class="signal-orbit" aria-hidden="true"></div>
+        <div class="hero-visual" aria-hidden="true"></div>
+
+        <div class="character-stage" data-assets="assets/character/studio/" data-model="assets/character/studio/hoodie_walk.js">
+          <canvas aria-hidden="true"></canvas>
+          <div class="character-bubble" aria-live="polite" hidden><img alt="" width="48" height="48"><span></span></div>
         </div>
       </section>
 
       <section class="research section-shell" id="research" aria-labelledby="research-title">
         <div class="section-heading reveal">
-          <p class="section-index">01 / Research atlas</p>
+          <p class="section-index">Research atlas</p>
           <h2 id="research-title">One question, explored at three visual scales.</h2>
           <p>How can visual systems move beyond assigning an emotion label to understanding what the label means, where it comes from and how it can be communicated?</p>
         </div>
@@ -149,7 +156,7 @@
 
       <section class="work section-shell" id="work" aria-labelledby="work-title">
         <div class="section-heading split-heading reveal">
-          <div><p class="section-index">02 / Selected work</p><h2 id="work-title">Research, shown through the work.</h2></div>
+          <div><p class="section-index">Selected work</p><h2 id="work-title">Research, shown through the work.</h2></div>
           <p>Selected projects spanning recognition, multimodal interpretation and evidence-grounded visual intelligence.</p>
         </div>
 
@@ -225,7 +232,7 @@
 
       <section class="work section-shell" id="applied" aria-labelledby="applied-title">
         <div class="section-heading split-heading reveal">
-          <div><p class="section-index">03 / Applied AI</p><h2 id="applied-title">From research to running systems.</h2></div>
+          <div><p class="section-index">Applied AI</p><h2 id="applied-title">From research to running systems.</h2></div>
           <p>Projects where I build, evaluate and deploy AI systems end to end: agents, tools, model services and the pipelines around them.</p>
         </div>
 
@@ -309,7 +316,7 @@
 
       <section class="publications section-shell" id="publications" aria-labelledby="publications-title">
         <div class="section-heading split-heading reveal">
-          <div><p class="section-index">04 / Recent publications</p><h2 id="publications-title">Ideas in print.</h2></div>
+          <div><p class="section-index">Recent publications</p><h2 id="publications-title">Ideas in print.</h2></div>
           <div class="publication-filters" role="group" aria-label="Filter publications">
             <button class="filter active" data-filter="all" aria-pressed="true">All</button>
             <button class="filter" data-filter="face" aria-pressed="false">Face &amp; behaviour</button>
@@ -345,7 +352,7 @@
 
       <section class="journey section-shell" id="journey" aria-labelledby="journey-title">
         <div class="section-heading reveal">
-          <p class="section-index">05 / Research &amp; teaching journey</p>
+          <p class="section-index">Research &amp; teaching journey</p>
           <h2 id="journey-title">Built through research, shaped through teaching.</h2>
         </div>
 
@@ -390,7 +397,7 @@
 
       <section class="recognition section-shell" aria-labelledby="recognition-title">
         <div class="section-heading split-heading reveal">
-          <div><p class="section-index">06 / Beyond the lab</p><h2 id="recognition-title">Recognition, service &amp; international learning.</h2></div>
+          <div><p class="section-index">Beyond the lab</p><h2 id="recognition-title">Recognition, service &amp; international learning.</h2></div>
           <p>Academic work extends beyond papers: it includes teaching, peer review, student supervision and participation in international research communities.</p>
         </div>
         <div class="recognition-grid">
@@ -411,7 +418,7 @@
       </section>
 
       <section class="skills section-shell" aria-labelledby="skills-title">
-        <div class="section-heading reveal"><p class="section-index">07 / Capabilities</p><h2 id="skills-title">Research depth, practical range.</h2></div>
+        <div class="section-heading reveal"><p class="section-index">Capabilities</p><h2 id="skills-title">Research depth, practical range.</h2></div>
         <div class="skill-groups reveal">
           <article><span>01</span><h3>Research &amp; AI</h3><p>Affective computing · Computer vision · Deep learning · Multimodal learning · Vision-language models · Retrieval-augmented generation · Transfer learning · Model interpretability</p></article>
           <article><span>02</span><h3>Frameworks &amp; methods</h3><p>PyTorch · TensorFlow/Keras · scikit-learn · Hugging Face · Vision Transformers · OpenCV · OpenFace · MediaPipe · Object detection · Image processing</p></article>
@@ -422,7 +429,7 @@
 
       <section class="contact section-shell" id="contact" aria-labelledby="contact-title">
         <div class="contact-copy reveal">
-          <p class="section-index">08 / Let’s connect</p>
+          <p class="section-index">Let’s connect</p>
           <h2 id="contact-title">Curious about how machines understand emotion?</h2>
           <p>I’m open to research and R&amp;D conversations in affective computing, computer vision and multimodal AI.</p>
           <a class="contact-email" href="mailto:riju.das@ucdconnect.ie">riju.das@ucdconnect.ie <span aria-hidden="true">↗</span></a>
@@ -442,6 +449,7 @@
 
     <footer class="site-footer section-shell">
       <p>© <span id="year">2026</span> Riju Das</p>
+      <p class="visit-count" hidden><span class="visit-count-number">0</span> visits so far</p>
       <a href="#top">Back to top ↑</a>
     </footer>
   </body>

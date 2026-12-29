@@ -1,0 +1,96 @@
+/* The top bar and the opening screen. The character (js/character.js) sits on the line under the top bar,
+   beside the name, stands up, jumps down to the ground beside the text and says hello. Loaded after theme.css. */
+
+:root {
+  --character-size: clamp(128px, 12.5vw, 180px);            /* how tall she stands */
+  --perch: calc(var(--character-size) - var(--bar) + 1.25rem);   /* room above the bar for her to stand on the line under it */
+  --bar: 66px;                                              /* the bar itself */
+  --gutter: max(1.5rem, calc((100vw - 1280px) / 2));        /* lines the bar up with the page */
+}
+
+/* ---- top bar: the name on the left, the menu on the right. It stays at the top of the window. ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: auto;
+  height: var(--bar);
+  margin: 0;
+  padding: 0 var(--gutter);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  box-sizing: content-box;
+}
+/* While she is on the line the bar has empty room above it. Only the bar itself sticks, and
+   js/character.js removes the room once it has scrolled out of view. */
+.has-perch .site-header { top: calc(-1 * var(--perch)); padding-top: var(--perch); }
+
+.wordmark { gap: 0; }
+.wordmark-mark { display: none; }
+.wordmark-name { font: 800 clamp(1.7rem, 2.5vw, 2.15rem)/1 var(--display); font-stretch: 88%; letter-spacing: -.035em; white-space: nowrap; }
+.primary-nav { gap: clamp(1rem, 2.2vw, 2.2rem); font-size: .95rem; font-weight: 500; }
+.primary-nav > a:not(.nav-contact)::after { bottom: -.3rem; height: 2px; background: var(--hoodie); }
+.nav-contact { padding: .5rem .95rem; border-radius: .6rem; color: #fff; background: var(--hoodie); font-weight: 600; }
+.nav-contact:hover { transform: none; background: var(--hoodie-deep); box-shadow: none; }
+
+/* ---- opening screen: her ground on the left, under the name; the words on the right ------------ */
+.hero.hero-ledge {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  grid-template-areas: "ground copy";
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-items: stretch;
+  align-content: center;
+  min-height: calc(100svh - var(--bar));
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.hero-ledge .hero-copy { grid-area: copy; max-width: 43rem; }
+.hero-ledge .hero-statement {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(2.3rem, 4.3vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -.018em;
+  text-shadow: none;
+}
+.hero-ledge .hero-statement em { font-style: normal; font-weight: inherit; color: inherit; }
+.hero-ledge .hero-intro { max-width: 38rem; margin-top: 1.4rem; font-size: clamp(1.02rem, 1.2vw, 1.14rem); text-shadow: none; }
+.hero-ledge .hero-actions { margin-top: 1.8rem; gap: 1.5rem; }
+.hero-ledge .hero-facts { max-width: 38rem; margin-top: 2.4rem; padding-top: 1.3rem; }
+.hero-ledge .hero-facts dt { font-size: .84rem; font-weight: 500; }
+.hero-ledge .hero-facts dd { font: 600 1.06rem/1.25 var(--display); font-stretch: 92%; }
+
+/* The ground she lands and walks on. Its bottom edge is the floor, level with the end of the words. */
+.hero-ledge .hero-visual { grid-area: ground; min-height: calc(var(--character-size) + 2rem); perspective: none; }
+
+/* Her canvas lies over the opening screen and the top bar above it, from one edge of the window to the
+   other (she climbs up at the first letter of the name), and lets every click through.
+   While she makes her entrance or climbs back up she is in front of the bar. */
+.hero-ledge .character-stage { position: absolute; inset: calc(-1 * (var(--perch) + var(--bar) + 2px)) calc(-1 * var(--gutter)) 0 calc(-1 * var(--gutter)); z-index: 3; display: block; min-height: 0; pointer-events: none; }
+.hero-ledge .character-stage.is-entering { z-index: 60; }
+.hero-ledge .character-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+.hero-ledge .character-stage.is-ready canvas { opacity: 1; visibility: visible; }
+.hero-ledge .character-stage .character-hit { pointer-events: auto; }
+.hero-ledge .character-stage .character-bubble { max-width: min(19rem, 86vw); }
+
+@media (max-width: 1000px) {
+  .hero.hero-ledge { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ground" "copy"; row-gap: 1.5rem; min-height: 0; padding-block: 1rem 3rem; }
+  .hero-ledge .hero-visual { order: 0; min-height: 0; height: calc(var(--character-size) + 1.25rem); }
+}
+@media (max-width: 760px) {
+  :root { --bar: 58px; --gutter: .75rem; }
+  .site-header { top: 0; width: auto; height: var(--bar); background: var(--paper); }
+  .has-perch .site-header { top: calc(-1 * var(--perch)); }
+  .menu-toggle > span:not(.sr-only) { height: 2px; }
+  .primary-nav { background: var(--wine); color: #fff; font: 700 2.1rem/1.1 var(--display); font-stretch: 90%; letter-spacing: -.02em; }
+  .primary-nav > a:not(.nav-contact)::after { display: none; }
+  .primary-nav .nav-contact { margin-top: .6rem; background: #fff; color: var(--wine); font: 600 1rem var(--sans); letter-spacing: 0; }
+  .menu-toggle.open > span:not(.sr-only) { background: #fff; }
+  .hero-ledge .hero-statement { font-size: clamp(2.1rem, 9.4vw, 3rem); }
+}

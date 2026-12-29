@@ -1,0 +1,224 @@
+/* The look of the portfolio: colours, type and surfaces. Loaded after styles.css, which keeps the layout.
+   The palette starts from the character: her maroon hoodie on a cool, pale page, with the emotion
+   colours of the 3D scene left as they are. To go back to the earlier look, remove this file's <link>. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/instrument-sans-latin-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --paper: #eef0f6;             /* mist: the page */
+  --paper-deep: #e1e4ee;
+  --white: #ffffff;             /* cards */
+  --ink: #1b1c2e;
+  --muted: #565a70;
+  --hoodie: #8e1b2e;            /* her hoodie: buttons, links, labels */
+  --hoodie-deep: #74142a;
+  --wine: #4a0f1e;              /* the one dark band (journey) */
+  --blush: #f7e4e7;
+  --line: rgba(27, 28, 46, .12);
+  --edge: rgba(27, 28, 46, .2);
+  --coral: var(--hoodie);       /* styles.css calls its accent "coral" */
+  --mint: #cfe6df;
+  --violet: #d9d4f4;
+  --gold: #f3e2b8;
+  --surface: 255 255 255;
+  --shade: 27 28 46;
+  --a1: 142 27 46;
+  --a2: 238 240 246;
+  --a3: 238 240 246;
+  --glass: #ffffff;
+  --display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --serif: var(--display);      /* every heading in styles.css asks for --serif */
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--sans);          /* small labels are set in the text face, not a typewriter face */
+  --shadow: 0 1px 2px rgb(var(--shade) / .05), 0 14px 34px rgb(var(--shade) / .08);
+  --glow: 0 1px 2px rgb(var(--shade) / .06), 0 22px 48px rgb(var(--shade) / .13);
+  --radius: .9rem;
+}
+
+html { background: var(--paper); }
+body { font-size: 1.02rem; line-height: 1.62; font-feature-settings: "ss01"; }
+body::before { background-image: none; }                 /* no paper dots or colour washes; the emotion space is the backdrop */
+::selection { color: var(--ink); background: var(--blush); }
+:focus-visible { outline: 3px solid var(--hoodie); outline-offset: 3px; }
+.skip-link { border-radius: .5rem; }
+.reading-progress span { background: var(--hoodie); }
+
+.research, .work, .publications, .journey, .recognition, .skills { padding-block: clamp(4.5rem, 7.5vw, 7.5rem); }
+.section-heading { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
+.contact { padding-block: clamp(4.5rem, 7.5vw, 7.5rem); }
+
+/* ---- type --------------------------------------------------------------------------------- */
+.hero h1, .section-heading h2, .contact h2, .atlas-copy h3, .project-copy h3, .publication-row h3, .timeline-item h3,
+.education-card h3, .funding-card h3, .recognition-card h3, .skill-groups h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+.section-heading h2 { font-size: clamp(2.1rem, 3.7vw, 3.5rem); line-height: 1.02; }
+.contact h2 { font-size: clamp(2.3rem, 4.4vw, 4.1rem); line-height: 1; letter-spacing: -.028em; }
+.atlas-copy h3 { font-size: clamp(1.6rem, 2.5vw, 2.4rem); line-height: 1.06; }
+.project-copy h3 { margin-top: 1rem; font-size: clamp(1.7rem, 2.7vw, 2.5rem); line-height: 1.02; }
+.publication-row h3 { font-size: clamp(1.15rem, 1.6vw, 1.42rem); font-weight: 600; line-height: 1.2; letter-spacing: -.012em; }
+.timeline-item h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); font-weight: 600; line-height: 1.14; }
+.education-card h3, .funding-card h3 { font-size: 1.22rem; font-weight: 600; line-height: 1.18; }
+.recognition-card h3 { font-size: 1.55rem; line-height: 1.06; }
+.recognition-card--service h3 { font-size: 1.3rem; }
+.skill-groups h3 { font-size: 1.3rem; font-weight: 600; }
+
+/* small labels: sentence case in the text face */
+.eyebrow, .section-index, .mono-label, .hero-facts dt, .atlas-tab span, .tag-list li, .atlas-figure figcaption, .project-note,
+.project-visual > span, .project-meta, .more-work > p, .pub-year, .publication-row div > p:first-child, .timeline-item time,
+.education-card span, .recognition-card span, .recognition-link, .skill-groups span, .site-footer, .scene-label {
+  font-family: var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.section-index { margin-bottom: .9rem; font-size: .92rem; font-weight: 600; color: var(--hoodie); }
+.mono-label { font-size: .84rem; font-weight: 600; color: var(--hoodie); text-transform: lowercase; }
+.mono-label::first-letter { text-transform: uppercase; }
+.section-heading > p:not(.section-index), .split-heading > p { font-size: 1.04rem; }
+
+/* ---- buttons, links and tags -------------------------------------------------------------- */
+.button { min-height: 46px; padding: .7rem 1.15rem; border-radius: .7rem; font-size: .92rem; font-weight: 600; gap: .7rem; }
+.button-primary { color: #fff; background: var(--hoodie); border-color: var(--hoodie); box-shadow: none; }
+.button-primary:hover { background: var(--hoodie-deep); box-shadow: 0 10px 24px rgb(142 27 46 / .24); }
+.button-outline { background: var(--white); }
+.button-outline:hover { color: #fff; background: var(--ink); }
+.text-link, .contact-email { font-size: .95rem; font-weight: 600; border-bottom-color: var(--edge); }
+.text-link:hover, .contact-email:hover, .project-footer > a:hover, .more-work a:hover strong, .contact-links a:hover { color: var(--hoodie); border-color: var(--hoodie); }
+.tag-list { gap: .4rem; }
+.tag-list li { padding: .26rem .62rem; border: 0; border-radius: .45rem; background: rgb(var(--shade) / .06); font-size: .8rem; font-weight: 500; color: var(--ink); }
+
+/* ---- surfaces: plain white cards with a hairline, no glass --------------------------------- */
+.atlas, .project-card, .recognition-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--shadow);
+}
+.project-card:hover { box-shadow: var(--glow); }
+.project-card::after, .recognition-card--visual::after, .aside-card::after { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--a1) / .06), transparent 62%); }
+.reveal, .reveal.visible { opacity: 1; transform: none; transition: none; }      /* sections are simply there; nothing slides in */
+
+/* research atlas */
+.atlas-tabs, .atlas-tab { border-color: var(--line); }
+.atlas-tab { padding: 1.05rem 1.25rem; gap: 0 .75rem; }
+.atlas-tab span { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.atlas-tab strong { font: 600 1.06rem/1.2 var(--display); font-stretch: 92%; }
+.atlas-tab small { font-size: .84rem; }
+.atlas-tab:hover { background: rgb(var(--shade) / .035); }
+.atlas-tab.active[data-theme="behaviour"], .atlas-tab.active[data-theme="language"], .atlas-tab.active[data-theme="evidence"] { color: #fff; background: var(--ink); }
+.atlas-tab.active span, .atlas-tab.active small { color: rgb(255 255 255 / .7); }
+.atlas-panel { padding: clamp(1.75rem, 4vw, 3.5rem); gap: clamp(2rem, 4vw, 3.5rem); }
+.atlas-figure { padding: .6rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--paper); box-shadow: none; }
+.atlas-figure > a { border-radius: .5rem; }
+.atlas-figure figcaption { padding: .7rem .3rem .2rem; font-size: .82rem; font-weight: 500; color: var(--muted); }
+
+/* projects */
+.work { border-top-color: var(--line); }
+.project-grid { gap: 1.25rem; }
+.project-card:hover { transform: translateY(-3px); }
+.project-visual, .project-featured .project-visual, .project-featured-reverse .project-visual { border-color: var(--line); }
+.project-visual > span { right: .8rem; bottom: .8rem; padding: .3rem .6rem; border-radius: .4rem; font-size: .78rem; font-weight: 600; }
+.project-visual-video video { border-radius: .6rem; box-shadow: 0 8px 22px rgb(var(--shade) / .16); }
+.project-meta { font-size: .84rem; font-weight: 500; }
+.project-meta span:first-child { color: var(--hoodie); font-weight: 600; }
+.project-note { font-size: .84rem; line-height: 1.5; }
+.project-footer > a { border-bottom: 0; padding: .45rem .8rem; border-radius: .55rem; background: var(--blush); color: var(--hoodie-deep); font-size: .88rem; font-weight: 600; transition: background .2s ease, color .2s ease; }
+.project-footer > a:hover { color: #fff; background: var(--hoodie); }
+.more-work { margin-top: 4rem; border-top-color: var(--line); }
+.more-work > p { padding-top: 1.3rem; font-size: .92rem; font-weight: 600; color: var(--hoodie); }
+.more-work a strong { font-weight: 600; }
+.more-work a span { font-size: .9rem; }
+
+/* publications */
+.publications { border-top-color: var(--line); }
+.filter { padding: .42rem .8rem; border-color: var(--edge); border-radius: .55rem; background: var(--white); font-size: .86rem; font-weight: 600; }
+.filter.active { color: #fff; background: var(--ink); border-color: var(--ink); }
+.publication-list { border-top-color: var(--line); }
+.publication-row { border-radius: .7rem; }
+.publication-row:hover { background: var(--white); }
+.pub-year { font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.publication-row div > p:first-child { font-size: .86rem; font-weight: 600; color: var(--hoodie); }
+.publication-row div > p:last-child { font-size: .9rem; }
+.publication-row > a { border-radius: .6rem; border-color: var(--edge); background: var(--white); }
+.publication-row > a:hover { color: #fff; background: var(--hoodie); border-color: var(--hoodie); transform: none; }
+
+/* journey: the one dark band, in the colour of her hoodie */
+.journey { color: #fff; background: var(--wine); }
+.journey .section-index, .journey .timeline-item time, .journey .mono-label { color: #f3b9c3; }
+.timeline-item::before { background: rgb(255 255 255 / .22); }
+.timeline-item::after { background: #fff; }
+.timeline-item.current::after { background: #f3b9c3; box-shadow: 0 0 0 6px rgb(243 185 195 / .22); }
+.timeline-item time { font-size: .86rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.timeline-item p { color: rgb(255 255 255 / .74); font-size: .94rem; }
+.timeline-item p strong { color: #fff; }
+.aside-card { border-color: rgb(255 255 255 / .26); border-radius: var(--radius); }
+.education-card > div { border-top-color: rgb(255 255 255 / .16); }
+.education-card span { font-size: .84rem; font-weight: 600; color: #f3b9c3; }
+.education-card p { color: rgb(255 255 255 / .74); font-size: .9rem; }
+.funding-card { color: var(--ink); background: var(--white); border-color: var(--white); }
+.funding-card .mono-label { color: var(--hoodie); }
+.funding-card p { color: var(--muted); font-size: .9rem; }
+
+/* recognition and capabilities */
+.recognition-card span { font-size: .82rem; font-weight: 600; color: var(--hoodie); }
+.recognition-media { background: var(--paper-deep); }
+.recognition-media span { top: .7rem; left: .7rem; padding: .22rem .55rem; border: 0; border-radius: .4rem; color: var(--ink); background: rgb(255 255 255 / .92); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.recognition-card p { font-size: .92rem; }
+.recognition-link { font-size: .88rem; font-weight: 600; border-bottom-color: var(--edge); }
+.recognition-link:hover { color: var(--hoodie); border-color: var(--hoodie); }
+.skills { border-top-color: var(--line); }
+.skill-groups { border-top-color: var(--line); }
+.skill-groups article { grid-template-columns: .42fr 1fr; border-radius: .7rem; }
+.skill-groups span { display: none; }                    /* the groups are not steps */
+.skill-groups article:hover { background: var(--white); }
+
+/* contact and footer */
+.contact { border-top-color: var(--line); }
+.contact-links { border-top-color: var(--line); }
+.contact-links a { font-weight: 600; }
+.portrait-wrap { padding: .4rem; border-radius: 1rem; box-shadow: var(--shadow); }
+.portrait-wrap::before { display: none; }
+.portrait-wrap img { border-radius: .7rem; filter: none; }
+.site-footer { font-size: .86rem; font-weight: 500; color: var(--muted); }
+.visit-count-number { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* the names floating in the emotion space */
+.scene-label { font-size: .74rem; font-weight: 600; text-transform: lowercase; }
+
+/* her speech bubble and the guide */
+.character-bubble { border-radius: 1rem; border-color: var(--line); font-size: .9rem; }
+.character-bubble-link { border-radius: .55rem; background: var(--hoodie); color: #fff; }
+.character-bubble-link:hover { background: var(--hoodie-deep); }
+.character-pointed { outline-color: var(--hoodie); border-radius: var(--radius); }
+
+@media (max-width: 760px) {
+  .atlas, .project-card, .recognition-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .skill-groups article { grid-template-columns: 1fr; gap: .5rem; }
+  .skill-groups p { grid-column: auto; }
+}
