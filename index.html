@@ -5,18 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Riju Das, a computer science researcher at University College Dublin with a PhD successfully defended in November 2026, works in affective computing, computer vision, multimodal AI and applied AI engineering.">
     <meta name="author" content="Riju Das">
-    <meta name="theme-color" content="#eef0f6">
+    <meta name="theme-color" content="#fbf8f4">
     <meta property="og:title" content="Riju Das — Affective Computing &amp; Computer Vision">
     <meta property="og:description" content="Researching how visual AI can recognise, describe and explain affective information.">
     <meta property="og:type" content="website">
     <title>Riju Das — Affective Computing &amp; Computer Vision</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/scripts.js?v=atlas1" defer></script>
-    <script src="js/scene.js" defer></script>
+    <script src="js/scripts.js?v=portfolio3" defer></script>
+    <script src="js/scene.js?v=portfolio3" defer></script>
     <link rel="stylesheet" href="assets/character/studio/character.css?v=atlas1">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/portfolio.css?v=4">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.mode = 'dark';
+    } catch {}
+  </script>
   <!-- Room above the top bar for the character to sit and stand on the line under it. Only when the page opens at the top
        and motion is welcome; js/character.js takes the room away again once she has jumped down.
        A refresh starts again at the top, so she makes her entrance every time the page is refreshed.
@@ -38,8 +44,8 @@
     <script defer src="js/visits.js"></script>
     <script defer src="assets/character/studio/atlas-clips.js?v=atlas1"></script>
     <script defer src="js/character-atlas.js?v=atlas1"></script>
-    <script defer src="js/character-motion.js?v=ride1"></script>
-    <script defer src="js/character.js?v=ride1"></script>
+    <script defer src="js/character-motion.js?v=3aad4455"></script>
+    <script defer src="js/character.js?v=ride-compact3"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -52,16 +58,22 @@
         <span class="wordmark-mark">RD</span>
         <span class="wordmark-name">Riju Da<span class="name-seat">s</span></span>
     </a>
+      <button type="button" class="mode" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+        </svg>
+      </button>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#applied">AI demos</a>
         <a href="#research">Research</a>
         <a href="#work">Selected work</a>
-        <a href="#applied">Applied AI</a>
         <a href="#publications">Publications</a>
         <a href="#journey">Journey</a>
-        <a class="nav-contact" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -69,32 +81,114 @@
       <section class="hero hero-ledge section-shell" aria-labelledby="hero-title">
       <!-- She sits on the line under the top bar, beside the name, jumps down to the ground beside the text and says hello (js/character.js). -->
       <div class="hero-copy">
-          <h1 class="hero-statement" id="hero-title">My research enables visual AI to <em>recognise, describe, and explain</em> affective information.</h1>
-          <p class="hero-intro">I’m Riju Das, a computer vision researcher at University College Dublin. My work connects affect recognition with visual reasoning, language and inspectable evidence—across faces, scenes and human behaviour. I also build applied AI systems: LLM agents, MCP servers and deployed model services.</p>
+          <p class="role-line">Computer vision <span aria-hidden="true">/</span> Affective computing</p>
+          <h1 class="hero-statement" id="hero-title">How can AI understand <em>emotion</em> and explain what it sees?</h1>
+          <p class="hero-intro">I’m Riju Das, a researcher at University College Dublin. I build AI systems that recognise emotion in faces and scenes and show which visual cues shaped their predictions.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#research">Explore my research <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="mailto:riju.das@ucdconnect.ie">riju.das@ucdconnect.ie <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#research">Explore research <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="#demo-picker" data-watch><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg>Watch demo</a>
+            <a class="text-link" href="assets/Riju-Das-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
           </div>
           <dl class="hero-facts" aria-label="Profile highlights">
             <div><dt>PhD</dt><dd>Defended Nov 2026</dd></div>
-            <div><dt>Focus</dt><dd>Affective AI + vision</dd></div>
+            <div><dt>Selected work</dt><dd><a href="#publications">7 papers ↓</a></dd></div>
             <div><dt>Research + teaching</dt><dd>8+ years</dd></div>
           </dl>
         </div>
 
         <div class="hero-visual" aria-hidden="true"></div>
 
-        <div class="character-stage" data-assets="assets/character/studio/" data-model="assets/character/studio/hoodie_walk.js?v=ride1">
+        <div class="character-stage" data-assets="assets/character/studio/" data-model="assets/character/studio/hoodie_walk.js?v=36c9281f">
           <canvas aria-hidden="true"></canvas>
           <div class="character-bubble" aria-live="polite" hidden><img alt="" width="48" height="48"><span></span></div>
         </div>
       </section>
 
+      <section class="work section-shell" id="applied" aria-labelledby="applied-title">
+        <div class="section-heading split-heading reveal">
+          <div><p class="section-index">Featured research &amp; applied AI</p><h2 id="applied-title">AI demos</h2></div>
+          <p>Watch a model recolour a scene, weigh evidence for an expression or use tools to complete a task.</p>
+        </div>
+        <div id="demo-picker" class="demo-picker" role="group" aria-label="Choose a demo"></div>
+        <div class="demo-stage">
+          <article id="demo-palette" data-duration="1:18" class="project-card project-featured reveal" data-accent="mint">
+            <div class="project-visual project-visual-source project-visual-video">
+              <video controls preload="none" playsinline poster="assets/research/emotion-palette-agent-poster.jpg" aria-label="78-second demo of the Emotion Palette Agent: a photo is recoloured towards contentment and the agent reports the measured result">
+                <source src="assets/research/emotion-palette-agent-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="project-copy">
+              <div class="project-meta"><span>Research demonstration · 2026</span><span>Agents + Azure</span></div>
+              <h3>Emotion Palette Agent</h3>
+              <p>Can a new colour palette make a scene feel calmer? My agent recolours a photo using a palette learned from images, then reports how the model’s score changed, even when it fell.</p>
+              <p class="project-note">Managed identity, no stored secrets · CI/CD with automatic rollback · 18/18 on a fixed live evaluation set</p>
+              <div class="project-footer">
+                <ul class="tag-list"><li>Azure OpenAI</li><li>Container Apps</li><li>Bicep</li><li>CI/CD</li></ul>
+                <a href="https://github.com/rijju-das/emotion-palette-agent" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article id="demo-evidencegate" data-duration="1:18" class="project-card project-featured reveal" data-accent="violet">
+            <div class="project-visual project-visual-source project-visual-video">
+              <video controls preload="none" playsinline poster="assets/research/evidencegate-poster.jpg" aria-label="78-second demo of EvidenceGate: a facial-expression model served on AWS Lambda behind an evidence gate that reports, qualifies or abstains">
+                <source src="assets/research/evidencegate-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="project-copy">
+              <div class="project-meta"><span>Research demonstration · 2026</span><span>MLOps + MCP</span></div>
+              <h3>EvidenceGate</h3>
+              <p>I deployed my facial expression model on AWS Lambda. It checks the evidence before answering and can qualify a prediction or decline to make one. Agents can call it through an MCP server.</p>
+              <div class="project-footer"><ul class="tag-list"><li>AWS Lambda</li><li>CI/CD</li><li>MCP</li><li>MLflow</li></ul></div>
+            </div>
+          </article>
+
+          <article id="demo-databricks" data-duration="1:20" class="project-card project-featured reveal" data-accent="mint">
+            <div class="project-visual project-visual-source project-visual-video">
+              <video controls preload="none" playsinline poster="assets/research/databricks-agent-lab-poster.jpg" aria-label="80-second demo of Databricks Agent Lab: synthetic card data in Delta tables, retrieval over a dispute policy, a traced tool-calling agent and an MLflow evaluation">
+                <source src="assets/research/databricks-agent-lab-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="project-copy">
+              <div class="project-meta"><span>Learning project · 2026</span><span>Agents + evaluation</span></div>
+              <h3>Databricks Agent Lab</h3>
+              <p>An agent checks synthetic card transactions against a dispute policy. I trace each tool call in MLflow and compare open models with a baseline using the same cases.</p>
+              <div class="project-footer">
+                <ul class="tag-list"><li>Databricks</li><li>MLflow</li><li>RAG</li></ul>
+                <a href="https://github.com/rijju-das/databricks-agent-lab" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article id="demo-seekcrew" data-duration="1:25" class="project-card project-featured reveal" data-accent="coral">
+            <div class="project-visual project-visual-source project-visual-video">
+              <video controls preload="none" playsinline poster="assets/research/seekcrew-poster.jpg" aria-label="85-second demo of Seekcrew: a job advert moves through four agents that score the fit, check for duplicates, build a tailored application pack and fact-check it, and the person reviews and applies">
+                <source src="assets/research/seekcrew-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="project-copy">
+              <div class="project-meta"><span>Open source · 2026</span><span>LLM agents</span></div>
+              <h3>Seekcrew</h3>
+              <p>Four agents review a job advert and prepare an application for a person to check. I compare their screening decisions with a keyword baseline and track cost and consistency across runs.</p>
+              <div class="project-footer">
+                <ul class="tag-list"><li>Tool-calling agents</li><li>Evaluation</li><li>Claude Code</li></ul>
+                <a href="https://github.com/rijju-das/seekcrew" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <details class="in-progress">
+          <summary><span>In progress</span> Conversational AI for The Vocal Art Room</summary>
+          <p>A WhatsApp agent answers questions about singing workshops from an approved FAQ, collects booking details, arranges appointments and hands complex requests to staff. I’m building it with the WhatsApp Cloud API and Cloudflare Workers.</p>
+        </details>
+      </section>
+
       <section class="research section-shell" id="research" aria-labelledby="research-title">
         <div class="section-heading reveal">
           <p class="section-index">Research atlas</p>
-          <h2 id="research-title">One question, explored at three visual scales.</h2>
-          <p>How can visual systems move beyond assigning an emotion label to understanding what the label means, where it comes from and how it can be communicated?</p>
+          <h2 id="research-title">How do we read emotion in an image?</h2>
+          <p>Explore how facial movements, scene context and the evidence a model retrieves shape its predictions.</p>
         </div>
 
         <div class="atlas reveal">
@@ -114,9 +208,10 @@
             <article class="atlas-panel active" id="panel-behaviour" role="tabpanel" aria-labelledby="tab-behaviour" data-panel="behaviour">
               <div class="atlas-copy">
                 <p class="mono-label">SIGNAL / FACE + MOTION</p>
-                <h3>Reading engagement and affect from visible behaviour.</h3>
-                <p>Models combine facial appearance, Action Units and behavioural dynamics to recognise emotional state, student engagement and dimensional valence–arousal.</p>
+                <h3>Which facial movements matter?</h3>
+                <p>I study how facial movements relate to engagement and emotion. The heatmap compares individual movements, called Action Units, with ratings of pleasantness and intensity.</p>
                 <ul class="tag-list"><li>Facial expression recognition</li><li>Student engagement</li><li>Action Units</li><li>Valence–arousal</li></ul>
+                <a class="atlas-related text-link" href="#engagement">Student engagement ↓</a>
               </div>
               <figure class="atlas-figure">
                 <a href="assets/research/atlas/au-va-evidence.png" target="_blank" rel="noopener" aria-label="Open the Action Unit and valence-arousal correlation figure">
@@ -128,9 +223,10 @@
             <article class="atlas-panel" id="panel-language" role="tabpanel" aria-labelledby="tab-language" data-panel="language" hidden>
               <div class="atlas-copy">
                 <p class="mono-label">CONTEXT / SCENE + LANGUAGE</p>
-                <h3>Describing not only what is visible, but how it feels.</h3>
-                <p>Emotion-aware captioning and adaptive multimodal models connect people, objects, colour and scene context with language that conveys affective meaning.</p>
+                <h3>What changes when a caption includes emotion?</h3>
+                <p>Compare captions for the same image. Adding facial expressions to information about people, objects and their surroundings can change how a model describes the scene.</p>
                 <ul class="tag-list"><li>Emotion-aware captioning</li><li>Scene emotion</li><li>Multimodal learning</li><li>Vision-language models</li></ul>
+                <a class="atlas-related text-link" href="#captioning">Captioning paper ↓</a>
               </div>
               <figure class="atlas-figure atlas-figure-captioning">
                 <a href="assets/research/atlas/emotion-caption.png" target="_blank" rel="noopener" aria-label="Open the emotion-aware caption examples">
@@ -142,9 +238,10 @@
             <article class="atlas-panel" id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" data-panel="evidence" hidden>
               <div class="atlas-copy">
                 <p class="mono-label">REASONING / CUES + RETRIEVAL</p>
-                <h3>Making affective decisions inspectable and grounded.</h3>
-                <p>Spectral-spatial representations, prototype retrieval and Action Unit evidence support structured reporting—so predictions can be examined rather than merely accepted.</p>
+                <h3>What supports the prediction?</h3>
+                <p>SS-VLM pairs a prediction with similar examples and facial movements. Open the report to see which cues support the model’s interpretation.</p>
                 <ul class="tag-list"><li>SS-VLM</li><li>Retrieval-augmented generation</li><li>Model interpretability</li><li>Trustworthy AI</li></ul>
+                <a class="atlas-related text-link" href="#ssvlm">Compare attention maps ↓</a>
               </div>
               <figure class="atlas-figure atlas-figure-report">
                 <a href="assets/research/atlas/grounded-report.png" target="_blank" rel="noopener" aria-label="Open the SS-VLM grounded report case study">
@@ -159,34 +256,41 @@
 
       <section class="work section-shell" id="work" aria-labelledby="work-title">
         <div class="section-heading split-heading reveal">
-          <div><p class="section-index">Selected work</p><h2 id="work-title">Research, shown through the work.</h2></div>
-          <p>Selected projects spanning recognition, multimodal interpretation and evidence-grounded visual intelligence.</p>
+          <div><p class="section-index">Selected work</p><h2 id="work-title">Research projects</h2></div>
+          <p>Explore the images, model outputs and methods behind four studies.</p>
         </div>
 
         <div class="project-grid">
-          <article class="project-card project-featured reveal" data-accent="violet">
+          <article id="ssvlm" class="project-card project-featured reveal" data-accent="violet">
             <div class="project-visual project-visual-source">
-              <img src="assets/research/ssvlm-result.png" alt="Published comparison of input, baseline attention and SS-VLM attention for facial emotion recognition" loading="lazy">
+              <div class="comparison">
+                <div class="maps" role="img" aria-label="Baseline attention across the face on the left and more localised SS-VLM attention on the right"><div></div></div>
+                <input type="range" min="0" max="100" value="50" aria-label="Percentage of baseline attention map shown">
+                <div class="map-key"><span>Baseline ViT</span><span>SS-VLM</span></div>
+              </div>
+              <a class="full-figure" data-figure href="assets/research/ssvlm-result.png" target="_blank" rel="noopener">Open original comparison ↗</a>
             </div>
             <div class="project-copy">
               <div class="project-meta"><span>Current research · 2026</span><span>Facial affect + VLM</span></div>
               <h3>SS-VLM</h3>
-              <p>A spectral-spatial visual encoder with prototype retrieval, learned Action Unit priors and constrained reporting for grounded facial-expression analysis.</p>
+              <p>Where does a vision model focus when it labels a smile? Compare the baseline with SS-VLM on the same photograph.</p>
+              <details class="study"><summary>Method &amp; findings</summary><p>SS-VLM combines a spectral-spatial encoder with retrieved examples and facial Action Units. In this example the baseline highlights a broad region across the face. SS-VLM highlights smaller areas near the eye and mouth, as well as points outside the face. Attention alone cannot establish why a model made a decision.</p></details>
               <div class="project-footer">
                 <ul class="tag-list"><li>Vision Transformer</li><li>RAG</li><li>Action Units</li></ul>
-                <a href="https://github.com/rijju-das" target="_blank" rel="noopener">Research profile <span aria-hidden="true">↗</span></a>
+                <a href="assets/research/atlas/grounded-report.png" data-figure target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
-          <article class="project-card reveal" data-accent="mint">
+          <article id="admotenet" class="project-card reveal" data-accent="mint">
             <div class="project-visual project-visual-source">
-              <img src="assets/research/admotenet-result.png" alt="Published AdMoteNet examples showing advertisements, extracted text and objects, and predicted emotions" loading="lazy">
+              <a data-figure href="assets/research/admotenet-result.png" target="_blank" rel="noopener"><img src="assets/research/admotenet-result.png" alt="Published AdMoteNet examples showing advertisements, extracted text and objects, and predicted emotions" loading="lazy"><span>Expand figure ↗</span></a>
             </div>
             <div class="project-copy">
               <div class="project-meta"><span>IMVIP · 2025</span><span>Scene emotion</span></div>
               <h3>AdMoteNet</h3>
-              <p>An adaptive multimodal network for understanding emotion in visual content by combining complementary scene-level information.</p>
+              <p>How do words and objects change the emotional message of an advertisement?</p>
+              <details class="study"><summary>Method &amp; findings</summary><p>AdMoteNet combines the overall image with detected objects and text read from the advert. On the test set, the model recovered 41% of the annotated emotion labels. Most of the 13 labels were absent in any one advert, so accuracy alone overstated performance.</p></details>
               <div class="project-footer">
                 <ul class="tag-list"><li>Multimodal AI</li><li>Computer vision</li></ul>
                 <a href="https://github.com/rijju-das/AdMoteNet" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
@@ -194,14 +298,15 @@
             </div>
           </article>
 
-          <article class="project-card reveal" data-accent="coral">
+          <article id="engagement" class="project-card reveal" data-accent="coral">
             <div class="project-visual project-visual-source">
-              <img src="assets/research/engagement-result.png" alt="Published activation maps showing facial regions used by student engagement models" loading="lazy">
+              <a data-figure href="assets/research/engagement-result.png" target="_blank" rel="noopener"><img src="assets/research/engagement-result.png" alt="Published activation maps showing facial regions used by student engagement models" loading="lazy"><span>Expand figure ↗</span></a>
             </div>
             <div class="project-copy">
               <div class="project-meta"><span>2024–2025</span><span>Human behaviour</span></div>
               <h3>Student engagement</h3>
-              <p>Frame-level and behavioural approaches for recognising engagement in learning environments using visual appearance and facial Action Units.</p>
+              <p>Can facial movements add information to a single classroom image?</p>
+              <details class="study"><summary>Method &amp; findings</summary><p>I compared images, gaze, head pose and facial movements on the WACV dataset. Adding facial Action Units to images gave the best results among the input combinations I tested with ResNet18 and EfficientNet-B0. A student’s expression alone cannot establish their level of attention.</p></details>
               <div class="project-footer">
                 <ul class="tag-list"><li>Transfer learning</li><li>OpenFace</li></ul>
                 <a href="https://github.com/rijju-das/Student-Engagement" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
@@ -209,15 +314,16 @@
             </div>
           </article>
 
-          <article class="project-card project-featured project-featured-reverse reveal" data-accent="gold">
+          <article id="emosense" class="project-card project-featured project-featured-reverse reveal" data-accent="gold">
             <div class="project-visual project-visual-source">
-              <img src="assets/research/emosense-framework.png" alt="Published EmoSense framework combining adaptive facial-expression recognition with retrieval-grounded reporting" loading="lazy">
+              <a data-figure href="assets/research/emosense-framework.png" target="_blank" rel="noopener"><img src="assets/research/emosense-framework.png" alt="Published EmoSense framework combining adaptive facial-expression recognition with retrieval-grounded reporting" loading="lazy"><span>Expand figure ↗</span></a>
             </div>
             <div class="project-copy">
               <div class="project-meta"><span>AICS · 2025</span><span>FER + support reporting</span></div>
               <h3>EmoSense</h3>
-              <p>An AFRN–RAG framework combining adaptive feature recalibration for facial-expression recognition with retrieval-grounded mental-health support reporting.</p>
-              <div class="project-footer"><ul class="tag-list"><li>FER</li><li>Adaptive features</li><li>RAG</li></ul></div>
+              <p>How can a system connect a facial expression prediction to a written report?</p>
+              <details class="study"><summary>Method &amp; findings</summary><p>The framework first adjusts the weight given to different visual features. It then retrieves relevant text to inform a support report. Removing either pooling pathway reduced recognition accuracy by over four percentage points on CK+. The evaluation used posed expressions and included the same participants across folds.</p></details>
+              <div class="project-footer"><ul class="tag-list"><li>FER</li><li>Adaptive features</li><li>RAG</li></ul><a href="https://doi.org/10.5281/zenodo.19141746" target="_blank" rel="noopener">Paper ↗</a></div>
             </div>
           </article>
         </div>
@@ -233,93 +339,9 @@
         </div>
       </section>
 
-      <section class="work section-shell" id="applied" aria-labelledby="applied-title">
-        <div class="section-heading split-heading reveal">
-          <div><p class="section-index">Applied AI</p><h2 id="applied-title">From research to running systems.</h2></div>
-          <p>Projects where I build, evaluate and deploy AI systems end to end: agents, tools, model services and the pipelines around them.</p>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card project-featured reveal" data-accent="mint">
-            <div class="project-visual project-visual-source project-visual-video">
-              <video controls preload="none" playsinline poster="assets/research/emotion-palette-agent-poster.jpg" aria-label="78-second demo of the Emotion Palette Agent: a photo is recoloured towards contentment and the agent reports the measured result">
-                <source src="assets/research/emotion-palette-agent-demo.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="project-copy">
-              <div class="project-meta"><span>Research demonstration · 2026</span><span>Agents + Azure</span></div>
-              <h3>Emotion Palette Agent</h3>
-              <p>My CVIU colour-transfer method, served on Azure behind a tool-calling agent. Ask for a photo to feel calmer: the agent measures, recolours towards a learned emotion palette, measures again and reports what it found, even when the score goes down.</p>
-              <p class="project-note">Managed identity, no stored secrets · CI/CD with automatic rollback · 18/18 on a fixed live evaluation set</p>
-              <div class="project-footer">
-                <ul class="tag-list"><li>Azure OpenAI</li><li>Container Apps</li><li>Bicep</li><li>CI/CD</li></ul>
-                <a href="https://github.com/rijju-das/emotion-palette-agent" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card project-featured project-featured-reverse reveal" data-accent="violet">
-            <div class="project-visual project-visual-source project-visual-video">
-              <video controls preload="none" playsinline poster="assets/research/evidencegate-poster.jpg" aria-label="78-second demo of EvidenceGate: a facial-expression model served on AWS Lambda behind an evidence gate that reports, qualifies or abstains">
-                <source src="assets/research/evidencegate-demo.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="project-copy">
-              <div class="project-meta"><span>Research demonstration · 2026</span><span>MLOps + MCP</span></div>
-              <h3>EvidenceGate</h3>
-              <p>My PhD facial-expression model served on AWS Lambda behind an evidence gate that abstains when the evidence is weak. It is tested, monitored and released through a CI/CD pipeline, with an MCP server so that AI agents can call it.</p>
-              <div class="project-footer"><ul class="tag-list"><li>AWS Lambda</li><li>CI/CD</li><li>MCP</li><li>MLflow</li></ul></div>
-            </div>
-          </article>
-
-          <article class="project-card project-featured reveal" data-accent="mint">
-            <div class="project-visual project-visual-source project-visual-video">
-              <video controls preload="none" playsinline poster="assets/research/databricks-agent-lab-poster.jpg" aria-label="80-second demo of Databricks Agent Lab: synthetic card data in Delta tables, retrieval over a dispute policy, a traced tool-calling agent and an MLflow evaluation">
-                <source src="assets/research/databricks-agent-lab-demo.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="project-copy">
-              <div class="project-meta"><span>Learning project · 2026</span><span>Agents + evaluation</span></div>
-              <h3>Databricks Agent Lab</h3>
-              <p>A tool-calling agent over synthetic card-transaction data on Databricks, with Unity Catalog functions as its tools, policy retrieval through AI Search, and MLflow tracing and evaluation. It also compares open weight models against a simple baseline.</p>
-              <div class="project-footer">
-                <ul class="tag-list"><li>Databricks</li><li>MLflow</li><li>RAG</li></ul>
-                <a href="https://github.com/rijju-das/databricks-agent-lab" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card project-featured project-featured-reverse reveal" data-accent="coral">
-            <div class="project-visual project-visual-source project-visual-video">
-              <video controls preload="none" playsinline poster="assets/research/seekcrew-poster.jpg" aria-label="85-second demo of Seekcrew: a job advert moves through four agents that score the fit, check for duplicates, build a tailored application pack and fact-check it, and the person reviews and applies">
-                <source src="assets/research/seekcrew-demo.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="project-copy">
-              <div class="project-meta"><span>Open source · 2026</span><span>LLM agents</span></div>
-              <h3>Seekcrew</h3>
-              <p>Open-source job-search agents with an evaluation harness that measures screening quality, cost and agreement between repeated runs against a keyword baseline, on a labelled set of real adverts.</p>
-              <div class="project-footer">
-                <ul class="tag-list"><li>Tool-calling agents</li><li>Evaluation</li><li>Claude Code</li></ul>
-                <a href="https://github.com/rijju-das/seekcrew" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-accent="gold">
-            <div class="project-copy">
-              <div class="project-meta"><span>In progress · 2026</span><span>Small business</span></div>
-              <h3>Conversational AI agent</h3>
-              <p>A WhatsApp agent for The Vocal Art Room, a singing workshop business. It answers enquiries from an approved FAQ, captures customer details, arranges appointments and hands complex questions to staff.</p>
-              <div class="project-footer"><ul class="tag-list"><li>WhatsApp Cloud API</li><li>Cloudflare Workers</li><li>Human handover</li></ul></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section class="publications section-shell" id="publications" aria-labelledby="publications-title">
         <div class="section-heading split-heading reveal">
-          <div><p class="section-index">Recent publications</p><h2 id="publications-title">Ideas in print.</h2></div>
+          <div><p class="section-index">Recent publications</p><h2 id="publications-title">Papers &amp; citations</h2></div>
           <div class="publication-filters" role="group" aria-label="Filter publications">
             <button class="filter active" data-filter="all" aria-pressed="true">All</button>
             <button class="filter" data-filter="face" aria-pressed="false">Face &amp; behaviour</button>
@@ -328,26 +350,40 @@
         </div>
 
         <div class="publication-list" aria-live="polite">
-          <article class="publication-row reveal" data-category="scene">
-            <span class="pub-year">2026</span><div><p>Computer Vision and Image Understanding · Accepted</p><h3>Learning Emotion Palettes by Intervention</h3><p><strong>R. Das</strong>, M. Scanlon and S. Dev · Demo: Emotion Palette Agent</p></div><a href="https://github.com/rijju-das/emotion-palette-agent" target="_blank" rel="noopener" aria-label="Open the Emotion Palette Agent code on GitHub">↗</a>
+          <article id="das2026emotionpalettes" class="publication-row reveal" data-category="scene">
+            <span class="pub-year">2026</span><div><p>Computer Vision and Image Understanding · Accepted</p><h3>Learning Emotion Palettes by Intervention</h3><p><strong>R. Das</strong>, M. Scanlon and S. Dev</p></div>
+            <div class="paper-links"><a href="https://doi.org/10.1016/j.cviu.2026.105028" target="_blank" rel="noopener">Paper ↗</a> <a href="#demo-picker" data-watch>Demo ↓</a> <a href="https://github.com/rijju-das/emotion-palette-agent" target="_blank" rel="noopener">Code ↗</a> <button type="button" data-cite="das2026emotionpalettes">BibTeX</button></div>
+            <a data-figure class="pub-preview" href="assets/research/emotion-palette-agent-poster.jpg" aria-label="View related figure for Learning Emotion Palettes by Intervention" target="_blank" rel="noopener"><img src="assets/research/emotion-palette-agent-poster.jpg" alt="" loading="lazy"></a>
           </article>
-          <article class="publication-row reveal" data-category="face">
-            <span class="pub-year">2026</span><div><p>AICS 2025</p><h3>EmoSense: AFRN-RAG Framework for FER-Based Facial Emotion Analysis and Mental Health Support</h3><p>P. Miao, S. Li, K. Cai, Y. Tian, <strong>R. Das</strong>, I. R. Nijhum and S. Dev</p></div><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener" aria-label="Open the EmoSense citation on Google Scholar">↗</a>
+          <article id="miao2026emosense" class="publication-row reveal" data-category="face">
+            <span class="pub-year">2026</span><div><p>AICS 2025</p><h3>EmoSense: AFRN-RAG Framework for FER-Based Facial Emotion Analysis and Mental Health Support</h3><p>P. Miao, S. Li, K. Cai, Y. Tian, <strong>R. Das</strong>, I. R. Nijhum and S. Dev</p></div>
+            <div class="paper-links"><a href="https://doi.org/10.5281/zenodo.19141746" target="_blank" rel="noopener">Paper ↗</a> <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener">Scholar ↗</a> <button type="button" data-cite="miao2026emosense">BibTeX</button></div>
+            <a data-figure class="pub-preview" href="assets/research/emosense-framework.png" aria-label="View related figure for EmoSense: AFRN-RAG Framework for FER-Based Facial Emotion Analysis and Mental Health Support" target="_blank" rel="noopener"><img src="assets/research/emosense-framework.png" alt="" loading="lazy"></a>
           </article>
-          <article class="publication-row reveal" data-category="face">
-            <span class="pub-year">2025</span><div><p>Neural Computing and Applications</p><h3>Optimizing student engagement detection using facial and behavioral features</h3><p><strong>R. Das</strong> and S. Dev</p></div><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener" aria-label="Open this publication citation on Google Scholar">↗</a>
+          <article id="das2025optimizing" class="publication-row reveal" data-category="face">
+            <span class="pub-year">2025</span><div><p>Neural Computing and Applications</p><h3>Optimizing student engagement detection using facial and behavioral features</h3><p><strong>R. Das</strong> and S. Dev</p></div>
+            <div class="paper-links"><a href="https://doi.org/10.1007/s00521-025-11317-z" target="_blank" rel="noopener">Paper ↗</a> <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener">Scholar ↗</a> <a href="https://github.com/rijju-das/Student-Engagement" target="_blank" rel="noopener">Code ↗</a> <button type="button" data-cite="das2025optimizing">BibTeX</button></div>
+            <a data-figure class="pub-preview" href="assets/research/engagement-result.png" aria-label="View related figure for Optimizing student engagement detection using facial and behavioral features" target="_blank" rel="noopener"><img src="assets/research/engagement-result.png" alt="" loading="lazy"></a>
           </article>
-          <article class="publication-row reveal" data-category="scene">
-            <span class="pub-year">2025</span><div><p>IMVIP</p><h3>AdMoteNet: Adaptive Network for Emotion Understanding in Visual Content</h3><p><strong>R. Das</strong>, S. Dhang, M. Zhang and S. Dev</p></div><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener" aria-label="Open the AdMoteNet citation on Google Scholar">↗</a>
+          <article id="das2025admotenet" class="publication-row reveal" data-category="scene">
+            <span class="pub-year">2025</span><div><p>IMVIP</p><h3>AdMoteNet: Adaptive Network for Emotion Understanding in Visual Content</h3><p><strong>R. Das</strong>, S. Dhang, M. Zhang and S. Dev</p></div>
+            <div class="paper-links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener">Scholar ↗</a> <a href="https://github.com/rijju-das/AdMoteNet" target="_blank" rel="noopener">Code ↗</a> <button type="button" data-cite="das2025admotenet">BibTeX</button></div>
+            <a data-figure class="pub-preview" href="assets/research/admotenet-result.png" aria-label="View related figure for AdMoteNet: Adaptive Network for Emotion Understanding in Visual Content" target="_blank" rel="noopener"><img src="assets/research/admotenet-result.png" alt="" loading="lazy"></a>
           </article>
-          <article class="publication-row reveal" data-category="scene">
-            <span class="pub-year">2024</span><div><p>Multimedia Tools and Applications</p><h3>Leveraging facial expressions as emotional context in image captioning</h3><p><strong>R. Das</strong>, N. Wu and S. Dev</p></div><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener" aria-label="Open this publication citation on Google Scholar">↗</a>
+          <article id="captioning" class="publication-row reveal" data-category="scene">
+            <span class="pub-year">2024</span><div><p>Multimedia Tools and Applications</p><h3>Leveraging facial expressions as emotional context in image captioning</h3><p><strong>R. Das</strong>, N. Wu and S. Dev</p></div>
+            <div class="paper-links"><a href="https://doi.org/10.1007/s11042-023-17904-3" target="_blank" rel="noopener">Paper ↗</a> <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener">Scholar ↗</a> <a href="https://github.com/rijju-das/Automatic-emotional-image-captioning" target="_blank" rel="noopener">Code ↗</a> <button type="button" data-cite="das2024leveraging">BibTeX</button></div>
+            <a data-figure class="pub-preview" href="assets/research/atlas/emotion-caption.png" aria-label="View related figure for Leveraging facial expressions as emotional context in image captioning" target="_blank" rel="noopener"><img src="assets/research/atlas/emotion-caption.png" alt="" loading="lazy"></a>
           </article>
-          <article class="publication-row reveal" data-category="face">
-            <span class="pub-year">2024</span><div><p>Applied Intelligence</p><h3>Enhancing frame-level student engagement classification through knowledge transfer techniques</h3><p><strong>R. Das</strong> and S. Dev</p></div><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener" aria-label="Open this publication citation on Google Scholar">↗</a>
+          <article id="das2024enhancing" class="publication-row reveal" data-category="face">
+            <span class="pub-year">2024</span><div><p>Applied Intelligence</p><h3>Enhancing frame-level student engagement classification through knowledge transfer techniques</h3><p><strong>R. Das</strong> and S. Dev</p></div>
+            <div class="paper-links"><a href="https://doi.org/10.1007/s10489-023-05256-2" target="_blank" rel="noopener">Paper ↗</a> <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener">Scholar ↗</a> <a href="https://github.com/rijju-das/Student-Engagement" target="_blank" rel="noopener">Code ↗</a> <button type="button" data-cite="das2024enhancing">BibTeX</button></div>
+            <a data-figure class="pub-preview" href="assets/research/engagement-result.png" aria-label="View related figure for Enhancing frame-level student engagement classification through knowledge transfer techniques" target="_blank" rel="noopener"><img src="assets/research/engagement-result.png" alt="" loading="lazy"></a>
           </article>
-          <article class="publication-row reveal" data-category="face">
-            <span class="pub-year">2024</span><div><p>IET Conference Proceedings</p><h3>Integrated approach for simultaneous estimation of emotional states and valence-arousal levels in facial images</h3><p><strong>R. Das</strong>, S. Dhang and S. Dev · Best Poster Award, ADAPT Annual Scientific Conference 2026</p></div><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener" aria-label="Open this publication citation on Google Scholar">↗</a>
+          <article id="das2024integrated" class="publication-row reveal" data-category="face">
+            <span class="pub-year">2024</span><div><p>IET Conference Proceedings</p><h3>Integrated approach for simultaneous estimation of emotional states and valence-arousal levels in facial images</h3><p><strong>R. Das</strong>, S. Dhang and S. Dev · Best Poster Award, ADAPT Annual Scientific Conference 2026</p></div>
+            <div class="paper-links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RPJi3FAAAAAJ&amp;citation_for_view=RPJi3FAAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener">Scholar ↗</a> <button type="button" data-cite="das2024integrated">BibTeX</button></div>
+            <a data-figure class="pub-preview" href="assets/research/atlas/au-va-evidence.png" aria-label="View related figure for Integrated approach for simultaneous estimation of emotional states and valence-arousal levels in facial images" target="_blank" rel="noopener"><img src="assets/research/atlas/au-va-evidence.png" alt="" loading="lazy"></a>
           </article>
         </div>
         <a class="button button-outline" href="https://scholar.google.com/citations?user=RPJi3FAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Explore all publications <span aria-hidden="true">↗</span></a>
@@ -356,13 +392,13 @@
       <section class="journey section-shell" id="journey" aria-labelledby="journey-title">
         <div class="section-heading reveal">
           <p class="section-index">Research &amp; teaching journey</p>
-          <h2 id="journey-title">Built through research, shaped through teaching.</h2>
+          <h2 id="journey-title">Experience &amp; education</h2>
         </div>
 
         <div class="journey-layout">
           <div class="timeline reveal">
             <article class="timeline-item current">
-              <time>Sep 2022—Present</time><div><h3>Doctoral Researcher, Teaching Assistant and Senior Demonstrator</h3><p><strong>University College Dublin</strong> and <strong>Beijing-Dublin International College, Beijing, China</strong></p><p>Researching visual emotion understanding; supporting computer-science teaching; supervising final-year work in emotion-aware caption generation and exchange-student research on culturally variable facial emotion recognition.</p></div>
+              <time>Sep 2022—Present</time><div><h3>Doctoral Researcher, Teaching Assistant and Senior Demonstrator</h3><p><strong>University College Dublin</strong> and <strong>Beijing-Dublin International College, Beijing, China</strong></p><p>I study visual emotion understanding, teach computer science and supervise projects on emotion-aware captions and cultural differences in facial expression recognition.</p></div>
             </article>
             <article class="timeline-item">
               <time>Sep 2018—Sep 2021</time><div><h3>Assistant Professor</h3><p><strong>Jorhat Engineering College</strong>, Assam, India</p><p>Taught computer science, guided projects and hackathon teams, contributed to accreditation, and led a funded multi-institution machine-learning project as Principal Investigator.</p></div>
@@ -400,8 +436,8 @@
 
       <section class="recognition section-shell" aria-labelledby="recognition-title">
         <div class="section-heading split-heading reveal">
-          <div><p class="section-index">Beyond the lab</p><h2 id="recognition-title">Recognition, service &amp; international learning.</h2></div>
-          <p>Academic work extends beyond papers: it includes teaching, peer review, student supervision and participation in international research communities.</p>
+          <div><p class="section-index">Beyond the lab</p><h2 id="recognition-title">Awards &amp; academic service</h2></div>
+          <p>Selected moments from conferences and international collaborations.</p>
         </div>
         <div class="recognition-grid">
           <article class="recognition-card recognition-card--visual reveal">
@@ -421,7 +457,7 @@
       </section>
 
       <section class="skills section-shell" aria-labelledby="skills-title">
-        <div class="section-heading reveal"><p class="section-index">Capabilities</p><h2 id="skills-title">Research depth, practical range.</h2></div>
+        <div class="section-heading reveal"><p class="section-index">Capabilities</p><h2 id="skills-title">Technical skills</h2></div>
         <div class="skill-groups reveal">
           <article><span>01</span><h3>Research &amp; AI</h3><p>Affective computing · Computer vision · Deep learning · Multimodal learning · Vision-language models · Retrieval-augmented generation · Transfer learning · Model interpretability</p></article>
           <article><span>02</span><h3>Frameworks &amp; methods</h3><p>PyTorch · TensorFlow/Keras · scikit-learn · Hugging Face · Vision Transformers · OpenCV · OpenFace · MediaPipe · Object detection · Image processing</p></article>
@@ -433,7 +469,7 @@
       <section class="contact section-shell" id="contact" aria-labelledby="contact-title">
         <div class="contact-copy reveal">
           <p class="section-index">Let’s connect</p>
-          <h2 id="contact-title">Curious about how machines understand emotion?</h2>
+          <h2 id="contact-title">Interested in working together?</h2>
           <p>I’m open to research and R&amp;D conversations in affective computing, computer vision and multimodal AI.</p>
           <a class="contact-email" href="mailto:riju.das@ucdconnect.ie">riju.das@ucdconnect.ie <span aria-hidden="true">↗</span></a>
         </div>
@@ -442,6 +478,7 @@
             <img src="assets/img/profile.jpg" alt="Riju Das" width="1533" height="1533" loading="lazy">
           </div>
           <div class="contact-links">
+            <a href="assets/Riju-Das-CV.pdf" download><span>Download CV</span><b>↓</b></a>
             <a href="https://github.com/rijju-das" target="_blank" rel="noopener"><span>GitHub</span><b>↗</b></a>
             <a href="https://www.linkedin.com/in/riju-das-058b3295/" target="_blank" rel="noopener"><span>LinkedIn</span><b>↗</b></a>
             <a href="https://scholar.google.com/citations?user=RPJi3FAAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span>Google Scholar</span><b>↗</b></a>
@@ -450,6 +487,20 @@
       </section>
     </main>
 
+    <dialog class="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-bar"><h2 id="viewer-title">Research figure</h2>
+        <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+      </div>
+      <div class="figure-content">
+        <img alt="">
+        <a class="text-link" target="_blank" rel="noopener">Open full resolution ↗</a>
+      </div>
+      <div class="citation-content" hidden>
+        <textarea aria-label="BibTeX citation" rows="11" readonly></textarea>
+        <button class="button button-primary" type="button">Copy BibTeX</button>
+        <span role="status"></span>
+      </div>
+    </dialog>
     <footer class="site-footer section-shell">
       <p>© <span id="year">2026</span> Riju Das</p>
       <p class="visit-count" hidden><span class="visit-count-number">0</span> visits so far</p>
