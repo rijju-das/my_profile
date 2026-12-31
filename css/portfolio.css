@@ -16,16 +16,28 @@
 :root[data-mode="dark"] {
   color-scheme: dark;
   --ink: #fff6f0;
-  --paper: #1a161b;
-  --paper-deep: #30262f;
-  --white: #261f26;
-  --muted: #cfc2ca;
-  --hoodie: #ffacbc;
-  --hoodie-deep: #ffc5cf;
-  --blush: #532437;
-  --line: #ffebe526;
-  --edge: #ffebe54d;
+  --paper: #1b1321;             /* plum rather than grey-black */
+  --paper-deep: #38273b;
+  --white: #2b1e2e;             /* cards stand off the page a little more */
+  --muted: #d8c8d4;
+  --hoodie: #ff8fa9;            /* a livelier rose for buttons, links and labels */
+  --hoodie-deep: #ffb3c4;
+  --wine: #521c33;              /* the journey band */
+  --blush: #5e2542;
+  --line: #ffdbe726;
+  --edge: #ffdbe74d;
   --shade: 255 237 240;
+  --shadow: 0 8px 26px #0000003d;
+  --glow: 0 10px 34px #ff8fa924;
+}
+/* The dark page is not one flat colour: three soft washes stay in the window behind everything. */
+:root[data-mode="dark"] body::before {
+  opacity: 1;
+  background-image:
+    radial-gradient(62vw 48vw at 90% -8%, rgb(255 105 150 / .15), transparent 62%),
+    radial-gradient(52vw 46vw at -10% 38%, rgb(125 95 255 / .13), transparent 64%),
+    radial-gradient(56vw 44vw at 80% 108%, rgb(255 150 95 / .09), transparent 62%);
+  background-size: auto;
 }
 body { color: var(--ink); }
 [hidden] { display: none !important; }
