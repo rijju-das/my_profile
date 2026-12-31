@@ -1,0 +1,62 @@
+/* Riju's 3D character (js/character.js): her speech bubble, the button over her that takes clicks,
+   and the guide that follows the visitor down the page. The opening screen itself is in css/hero.css. */
+.character-bubble { position: absolute; z-index: 1; display: flex; align-items: center; gap: .6rem; width: max-content; max-width: min(17rem, 92%); margin: 0; padding: .45rem .9rem .45rem .45rem; transform: translate(-50%, calc(-100% - 12px)); border: 1px solid var(--edge, var(--line)); border-radius: 2rem; background: var(--white); box-shadow: var(--shadow); font: 600 .8rem/1.3 var(--sans); color: var(--ink); pointer-events: none; animation: bubble-in .25s ease; }
+.character-bubble[hidden] { display: none; }
+.character-bubble img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--paper-deep); }
+.character-bubble::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -7px; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); border-right: 1px solid var(--edge, var(--line)); border-bottom: 1px solid var(--edge, var(--line)); background: var(--white); }
+/* beside her head instead of above it, with the tail on its left edge */
+.character-bubble.is-side::after { left: -1px; bottom: auto; top: 50%; transform: translate(-50%, -50%) rotate(135deg); }
+/* on the page it moves off a heading: to the left of her (tail on its right edge) or under her feet (tail on top) */
+.character-bubble.is-left::after { left: auto; right: -1px; bottom: auto; top: 50%; transform: translate(50%, -50%) rotate(-45deg); }
+.character-bubble.is-under::after { bottom: auto; top: -7px; transform: translateX(-50%) rotate(225deg); }
+@keyframes bubble-in { from { opacity: 0; transform: translate(-50%, calc(-100% - 4px)); } }
+
+/* ---- the guide: once the hero has scrolled away she follows along the bottom of the window ---- */
+.character-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: clamp(140px, 22vh, 200px); pointer-events: none; }
+.character-dock[hidden], .character-call[hidden], .character-bubble-link[hidden] { display: none; }
+.character-dock canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; animation: guide-in .35s ease; }
+@keyframes guide-in { from { opacity: 0; transform: translateY(14px); } }
+/* On a wide screen she roams the page instead: she is drawn in a small box of her own that js/character.js
+   places on the page (its size and place are set there), so the page scrolls her along. */
+.character-dock.is-roaming { position: absolute; left: 0; top: 0; right: auto; bottom: auto; will-change: transform; }
+.character-dock.is-roaming canvas { animation: none; }
+/* while the page is being scrolled fast she rides beside it: then her box is fixed to the window */
+.character-dock.is-roaming.is-cruising { position: fixed; }
+/* Only her own outline takes clicks, so the page underneath stays usable. */
+.character-hit { position: absolute; padding: 0; border: 0; border-radius: 45% 45% 14px 14px; background: transparent; cursor: pointer; pointer-events: auto; }
+.character-hit:focus-visible, .character-hide:focus-visible, .character-call:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.character-hide { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--edge, var(--line)); border-radius: 50%; background: var(--white); color: var(--ink); font: 700 15px/1 var(--sans); cursor: pointer; pointer-events: auto; opacity: 0; transition: opacity .2s ease; }
+.character-dock:hover .character-hide, .character-hide:focus-visible { opacity: 1; }
+@media (hover: none) { .character-hide { opacity: .9; } }
+.character-dock .character-bubble { max-width: min(21rem, calc(100vw - 16px)); pointer-events: auto; }
+.character-bubble-link { flex: none; margin-left: .15rem; padding: .34rem .75rem; border-radius: 2rem; background: var(--ink); color: var(--paper, #fff); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.character-bubble-link:hover { background: var(--coral, var(--ink)); }
+.character-call { position: fixed; right: 14px; bottom: 14px; z-index: 40; width: 46px; height: 46px; padding: 2px; border: 1px solid var(--edge, var(--line)); border-radius: 50%; background: var(--white); box-shadow: var(--shadow); cursor: pointer; }
+.character-call img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+/* the project, paper or link she is talking about */
+.character-pointed { outline: 2px solid var(--coral, currentColor); outline-offset: 5px; }
+@media (max-width: 760px) { .character-dock { height: clamp(120px, 19vh, 160px); } }
+/* On a phone the bubble is smaller: smaller words, a smaller picture of her and less room around them. */
+@media (max-width: 760px) {
+  .character-dock .character-bubble, .character-stage .character-bubble { gap: .45rem; max-width: min(17rem, calc(100vw - 20px)); padding: .3rem .65rem .3rem .3rem; font-size: .76rem; line-height: 1.25; }
+  .character-dock .character-bubble img, .character-stage .character-bubble img { width: 34px; height: 34px; }
+  .character-bubble .character-bubble-link { margin-left: 0; padding: .26rem .55rem; font-size: .74rem; }
+}
+/* On phones the emotion labels and the closed menu reach past the right edge and widen the page.
+   Clipping that keeps the window width steady, so the guide stays at the real bottom edge.
+   (The body is clipped the same way rather than hidden, so the top bar can still stick to the window.) */
+html, body { overflow-x: clip; }
+@media print { .character-dock, .character-call { display: none; } }
+
+/* Leave space for the seated guide above the outer edge of the Atlas.
+   Reserve it before the canvas loads to keep the tabs stationary. */
+@media (prefers-reduced-motion: no-preference) {
+  #research .section-heading { max-width: min(860px, calc(100% - 110px)); }
+  @media (max-width: 760px) {
+    #research .section-heading { max-width: 100%; }
+    #research .section-heading > p:last-child { padding-inline-end: 100px; }
+  }
+  @media (min-width: 761px) and (max-width: 990px) {
+    #research .atlas-tab:last-child { padding-inline-end: 74px; }
+  }
+}
