@@ -84,7 +84,7 @@
   .hero-ledge .hero-visual { order: 0; min-height: 0; height: calc(var(--character-size) + 1.25rem); }
 }
 @media (max-width: 760px) {
-  :root { --bar: 58px; --gutter: .75rem; }
+  :root { --bar: 58px; --gutter: .75rem; --character-size: 104px; }   /* she is smaller on a phone (128px before) */
   .site-header { top: 0; width: auto; height: var(--bar); background: var(--paper); }
   .has-perch .site-header { top: calc(-1 * var(--perch)); }
   .menu-toggle > span:not(.sr-only) { height: 2px; }
