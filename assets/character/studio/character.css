@@ -46,7 +46,7 @@
    Clipping that keeps the window width steady, so the guide stays at the real bottom edge.
    (The body is clipped the same way rather than hidden, so the top bar can still stick to the window.) */
 html, body { overflow-x: clip; }
-@media print { .character-dock, .character-call { display: none; } }
+@media print { .character-dock, .character-call, .character-ping { display: none; } }
 
 /* Leave space for the seated guide above the outer edge of the Atlas.
    Reserve it before the canvas loads to keep the tabs stationary. */
@@ -59,4 +59,12 @@ html, body { overflow-x: clip; }
   @media (min-width: 761px) and (max-width: 990px) {
     #research .atlas-tab:last-child { padding-inline-end: 74px; }
   }
+}
+
+/* Where the visitor clicked to send her: a ring that opens and fades (js/character.js, ping). */
+.character-ping { position: absolute; z-index: 39; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 2px solid var(--hoodie, currentColor); border-radius: 50%; pointer-events: none; opacity: 0; animation: character-ping .6s ease-out; }
+@keyframes character-ping { from { opacity: 1; transform: scale(.25); } 35% { opacity: .9; } to { opacity: 0; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .character-ping { animation-name: character-ping-still; }
+  @keyframes character-ping-still { from { opacity: .7; } to { opacity: 0; } }
 }
