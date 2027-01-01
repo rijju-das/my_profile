@@ -18,3 +18,13 @@ protect_key.bin
 *.blend
 *.blend1
 *.npz
+
+# Publish the game at /snake-escape/ and keep local builds out of the site.
+Snake-Escape-*.html
+Snake-Escape-*.apk
+Snake-Escape-*.aab
+Snake-Escape-*.zip
+Hoodie-Heights*.html
+Hoodie-Heights*.apk
+Hoodie-Heights*.zip
+/snake-escape/classic.html
