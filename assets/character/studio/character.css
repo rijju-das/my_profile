@@ -2,6 +2,7 @@
    and the guide that follows the visitor down the page. The opening screen itself is in css/hero.css. */
 .character-bubble { position: absolute; z-index: 1; display: flex; align-items: center; gap: .6rem; width: max-content; max-width: min(17rem, 92%); margin: 0; padding: .45rem .9rem .45rem .45rem; transform: translate(-50%, calc(-100% - 12px)); border: 1px solid var(--edge, var(--line)); border-radius: 2rem; background: var(--white); box-shadow: var(--shadow); font: 600 .8rem/1.3 var(--sans); color: var(--ink); pointer-events: none; animation: bubble-in .25s ease; }
 .character-bubble[hidden] { display: none; }
+.character-bubble { text-wrap: balance; }      /* a line that wraps breaks into even halves, not one word alone */
 .character-bubble img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--paper-deep); }
 .character-bubble::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -7px; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); border-right: 1px solid var(--edge, var(--line)); border-bottom: 1px solid var(--edge, var(--line)); background: var(--white); }
 /* beside her head instead of above it, with the tail on its left edge */
